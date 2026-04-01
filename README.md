@@ -4,7 +4,9 @@ A production-style REST API built with **.NET 10**, demonstrating **Vertical Sli
 
 Built with **MediatR** (CQRS), **Carter** (Minimal API modules), **FluentValidation**, **Entity Framework Core** (PostgreSQL), and **xUnit v3**.
 
+![Build](https://github.com/danielcruzdev/dotnet-vertical-slice-architecture/actions/workflows/build.yml/badge.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
+![C#](https://img.shields.io/badge/C%23-13-239120?logo=csharp)
 ![Architecture](https://img.shields.io/badge/Architecture-Vertical%20Slice-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -245,6 +247,7 @@ dotnet-vertical-slice-architecture/
 | **xUnit v3** | Unit testing framework |
 | **FluentAssertions** | Readable test assertions |
 | **NSubstitute** | Mocking library |
+| **Scalar** | Modern OpenAPI documentation UI |
 | **Docker Compose** | Local development infrastructure |
 
 ---
@@ -299,7 +302,7 @@ All errors follow the [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/dotnet-vertical-slice-architecture.git
+git clone https://github.com/danielcruzdev/dotnet-vertical-slice-architecture.git
 cd dotnet-vertical-slice-architecture
 ```
 
@@ -322,9 +325,9 @@ dotnet run --project src/TaskManager.Api
 
 The API starts at `http://localhost:5000` (or the port shown in the console).
 
-### 4. Open Swagger UI
+### 4. Open Scalar API Reference
 
-Navigate to **http://localhost:5000/swagger** to explore and test the API interactively.
+Navigate to **http://localhost:5000/scalar/v1** to explore and test the API interactively.
 
 > **Note:** The database is automatically migrated on startup in Development mode.
 

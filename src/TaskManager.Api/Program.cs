@@ -2,6 +2,7 @@ using Carter;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using TaskManager.Api.Common.Behaviors;
 using TaskManager.Api.Common.Middleware;
 using TaskManager.Api.Data;
@@ -19,23 +20,17 @@ builder.Services.AddMediatR(cfg =>
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 });
 
-// FluentValidation
-builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+// FluentValidation (scoped because validators inject DbContext)
+builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly, ServiceLifetime.Scoped);
 
 // Carter (Minimal API endpoint modules)
-builder.Services.AddCarter();
-
-// Swagger / OpenAPI
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
+builder.Services.AddCarter(configurator: c =>
 {
-    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
-    {
-        Title = "Task Manager API",
-        Version = "v1",
-        Description = "A .NET 10 Minimal API built with Vertical Slice Architecture"
-    });
+    c.WithEmptyValidators();
 });
+
+// OpenAPI
+builder.Services.AddOpenApi();
 
 // Global Exception Handling
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -58,8 +53,13 @@ app.UseCors();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Task Manager API")
+               .WithTheme(ScalarTheme.DeepSpace)
+               .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
 }
 
 // Map Carter endpoints
